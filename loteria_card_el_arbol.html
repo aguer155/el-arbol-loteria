@@ -31,7 +31,7 @@
   .card-upload-area { width: 280px; }
   .upload-frame { width: 100%; aspect-ratio: 8.5 / 10; border: 2px dashed rgba(201,134,26,0.4); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: border-color 0.3s, background 0.3s; background: rgba(255,255,255,0.02); position: relative; overflow: hidden; }
   .upload-frame:hover { border-color: rgba(201,134,26,0.75); background: rgba(201,134,26,0.04); }
-  .upload-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .upload-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
   .upload-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
   .upload-icon { font-size: 28px; opacity: 0.4; }
   .upload-label { font-family: 'Libre Baskerville', serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,237,214,0.4); text-align: center; }
@@ -77,14 +77,9 @@
 
   <section class="card-section">
     <div class="card-upload-area">
-      <div class="upload-frame" id="upload-frame" onclick="document.getElementById('file-input').click()">
-        <div class="upload-hint" id="upload-hint">
-          <span class="upload-icon">🌿</span>
-          <span class="upload-label">Tap to upload your card</span>
-        </div>
+      <div class="upload-frame" style="border:none;background:none;">
+        <img src="treecard.png" alt="El Árbol Lotería Card">
       </div>
-      <input type="file" id="file-input" accept="image/*">
-      <button class="remove-btn" id="remove-btn" onclick="removeImage()">✕ Remove</button>
     </div>
   </section>
 
